@@ -56,6 +56,6 @@ jobs:
             echo "should_publish=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Publish to npmjs (Trusted Publishing OIDC)
+      - name: Stage package on npmjs (Trusted Publishing OIDC)
         if: steps.release.outputs.should_publish == 'true'
-        run: npm publish --provenance --access public
+        run: npm stage --provenance --access public
