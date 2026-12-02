@@ -1,6 +1,6 @@
 {
   "name": "ista-connect-client",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Unofficial TypeScript/Node.js client for the ista Connect portal (Keycloak OIDC + consumption API)",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
