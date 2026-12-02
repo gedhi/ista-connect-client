@@ -1,0 +1,32 @@
+{
+  "name": "ista-connect-client",
+  "version": "0.1.0",
+  "description": "Unofficial TypeScript/Node.js client for the ista Connect portal (Keycloak OIDC + consumption API)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test dist/test/client.test.js"
+  },
+  "keywords": [
+    "ista",
+    "ista-connect",
+    "heating",
+    "heat-cost-allocator",
+    "energy",
+    "metering"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

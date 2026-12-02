@@ -1,0 +1,62 @@
+# ista-connect-client
+
+Unofficial TypeScript / Node.js client for the **ista Connect** portal (`https://istaconnect.com`), supporting Keycloak OpenID Connect (PKCE `S256`) authentication and consumption data retrieval per radiator/meter.
+
+> **Disclaimer:** This is an unofficial, community-developed client for personal access to your own metering data. It is not affiliated with, endorsed by, or supported by *ista*. Portal endpoints and authentication flows may change without notice.
+
+## Requirements
+
+- **Node.js >= 20** (uses native `fetch` and `node:crypto`, zero runtime dependencies)
+- **Two-Factor Authentication (2FA / OTP) must be disabled** on your ista Connect account for automated `login(username, password)` flows.
+  - If you prefer to keep 2FA enabled, you can authenticate manually once and inject a `refreshToken` via `client.setTokens(...)` / `client.refresh()`, though a manual re-login will be required once the refresh token expires.
+
+## Installation
+
+```bash
+npm install
+npm run build
+```
+
+## Usage
+
+```ts
+import { IstaConnectClient } from 'ista-connect-client';
+
+const client = new IstaConnectClient();
+
+// 1. Authenticate (requires 2FA disabled)
+await client.login(process.env.ISTA_USERNAME!, process.env.ISTA_PASSWORD!);
+
+// 2. Fetch user profile & feature flags
+const user = await client.getCurrentUser();
+console.log('User UUID:', user.uuid, 'Country:', user.country);
+
+// 3. Fetch daily per-device (radiator) consumption in DEVICE_UNIT
+const dailyDevices = await client.getDeviceConsumption({
+  consumptionType: 'HEAT',
+  unit: 'DEVICE_UNIT',
+  granularity: 'DAY',
+});
+
+console.log('Meters:', dailyDevices.meteringPoints);
+console.log('Daily values:', dailyDevices.values);
+```
+
+## API
+
+- `login(username, password): Promise<TokenSet>` — Performs Keycloak Authorization Code + PKCE (`S256`) login.
+- `refresh(refreshToken?): Promise<TokenSet>` — Refreshes the access token using the stored or provided refresh token.
+- `setTokens(tokens)` / `getTokens()` — Inject or inspect the current `TokenSet`.
+- `getCurrentUser(): Promise<CurrentUser>` — Calls `GET /api/currentUser`.
+- `getConsumption(options?): Promise<AggregateConsumptionResponse>` — Calls `GET /api/user/{uuid}/consumption/{type}/{unit}/{granularity}`.
+- `getDeviceConsumption(options?): Promise<DeviceConsumptionResponse>` — Calls `GET /api/user/{uuid}/consumption/devices/{type}/{unit}/{granularity}`.
+
+## Development & Tests
+
+```bash
+npm test
+```
+
+## License
+
+MIT
