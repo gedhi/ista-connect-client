@@ -1,5 +1,5 @@
 // Usage: ISTA_USERNAME="..." ISTA_PASSWORD="..." node examples/live-check.mjs
-import { IstaConnectClient } from '../dist/index.js';
+import { IstaConnectClient } from '../dist/src/index.js';
 
 const username = process.env.ISTA_USERNAME;
 const password = process.env.ISTA_PASSWORD;
