@@ -22,6 +22,14 @@
     "metering"
   ],
   "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gedhi/ista-connect-client.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gedhi/ista-connect-client/issues"
+  },
+  "homepage": "https://github.com/gedhi/ista-connect-client#readme",
   "engines": {
     "node": ">=20.0.0"
   },
