@@ -9,7 +9,7 @@ Thank you for your interest in contributing! Please read these guidelines carefu
 
 ## Development Workflow
 
-1. Fork the repository and create a feature branch from `main` (e.g. `feat/water-consumption` or `fix/token-refresh`).
+1. **Never work or commit directly on `main`.** Always fork/branch from `main` (e.g. `feat/water-consumption` or `fix/token-refresh`).
 2. Install dependencies and run tests:
    ```bash
    npm install
@@ -17,6 +17,7 @@ Thank you for your interest in contributing! Please read these guidelines carefu
    ```
 3. Follow **Conventional Commits** (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`).
 4. Add or update unit tests in `test/client.test.ts` using a mocked `fetch` implementation.
+5. Open a Pull Request targeting `main` (merges run CI verification, GitHub Release creation with generated notes, and npm publish when `NPM_TOKEN` is configured).
 
 ## Licensing of Contributions
 
