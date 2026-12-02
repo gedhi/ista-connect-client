@@ -2,7 +2,11 @@
 
 Unofficial TypeScript / Node.js client for the **ista Connect** portal (`https://istaconnect.com`), supporting Keycloak OpenID Connect (PKCE `S256`) authentication and consumption data retrieval per radiator/meter.
 
-> **Disclaimer:** This is an unofficial, community-developed client for personal access to your own metering data. It is not affiliated with, endorsed by, or supported by *ista*. Portal endpoints and authentication flows may change without notice.
+> **Tested on:** ista Connect Italy (`country: IT`). Because `istaconnect.com` is an international platform, it may also work in other countries using the same Keycloak realm (`login.ista.com/realms/iC`), depending on enabled country features.
+>
+> **Nota (IT):** Testato su ista Connect Italia (`country: IT`). Per la sincronizzazione automatica con username e password è necessario che l'autenticazione a due fattori (2FA) sia disabilitata sull'account.
+
+> **Disclaimer:** This is an unofficial client for personal access to your own metering data. It is not affiliated with, endorsed by, or supported by *ista*. Portal endpoints and authentication flows may change without notice.
 
 ## Requirements
 
@@ -57,6 +61,16 @@ console.log('Daily values:', dailyDevices.values);
 npm test
 ```
 
+To run a live smoke test against your own account (without storing credentials in any file):
+
+```bash
+ISTA_USERNAME="your-email" ISTA_PASSWORD="your-password" node examples/live-check.mjs
+```
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
+
 ## License
 
-MIT
+Source-Available, **personal non-commercial use only** — see [LICENSE](./LICENSE). Commercial use and redistribution in other applications require explicit written consent from the copyright holder.
