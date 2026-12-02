@@ -17,8 +17,7 @@ Unofficial TypeScript / Node.js client for the **ista Connect** portal (`https:/
 ## Installation
 
 ```bash
-npm install
-npm run build
+npm install ista-connect-client
 ```
 
 ## Usage
