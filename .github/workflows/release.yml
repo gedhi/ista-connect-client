@@ -21,9 +21,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           registry-url: 'https://registry.npmjs.org'
+
+      - name: Ensure npm >= 11.5.1 for OIDC Trusted Publishing
+        run: npm install -g npm@latest
 
       - name: Install dependencies
         run: npm ci
@@ -35,6 +38,7 @@ jobs:
         run: npm test
 
       - name: Check version tag & create GitHub Release
+        id: release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -51,16 +55,7 @@ jobs:
             gh release create "$TAG" --generate-notes --title "$TAG"
             echo "should_publish=true" >> "$GITHUB_OUTPUT"
           fi
-        id: release
 
-      - name: Publish to npmjs
+      - name: Publish to npmjs (Trusted Publishing OIDC)
         if: steps.release.outputs.should_publish == 'true'
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -z "$NPM_TOKEN" ]; then
-            echo "::notice::NPM_TOKEN secret is not configured; skipping npm publish. Add NPM_TOKEN in repository secrets to enable automatic publishing."
-            exit 0
-          fi
-          npm publish --access public
+        run: npm publish --provenance --access public
