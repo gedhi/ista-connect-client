@@ -58,4 +58,4 @@ jobs:
 
       - name: Stage package on npmjs (Trusted Publishing OIDC)
         if: steps.release.outputs.should_publish == 'true'
-        run: npm stage --provenance --access public
+        run: npm stage publish --provenance --access public
